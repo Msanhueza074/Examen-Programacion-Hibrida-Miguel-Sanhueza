@@ -1,0 +1,35 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Crear Aviso</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="guardar()" #form="ngForm">
+
+    <ion-item>
+      <ion-input placeholder="Título" [(ngModel)]="titulo" name="titulo" required minlength="5"></ion-input>
+    </ion-item>
+    <ion-note color="danger" *ngIf="form.submitted && titulo.length < 5">
+      El título debe tener mínimo 5 caracteres
+    </ion-note>
+
+    <ion-item>
+      <ion-textarea placeholder="Descripción" [(ngModel)]="descripcion" name="descripcion" required minlength="20"></ion-textarea>
+    </ion-item>
+    <ion-note color="danger" *ngIf="form.submitted && descripcion.length < 20">
+      Mínimo 20 caracteres
+    </ion-note>
+
+    <ion-button expand="full" (click)="activarCamara()">Activar cámara</ion-button>
+
+    <video #video autoplay *ngIf="!imagen" style="width:100%; margin-top:10px;"></video>
+
+    <ion-button expand="full" *ngIf="stream" (click)="capturarFoto()">Tomar Foto</ion-button>
+
+    <img *ngIf="imagen" [src]="imagen" style="width:100%; margin-top:10px;">
+
+    <ion-button type="submit" color="primary" expand="block">Guardar</ion-button>
+
+  </form>
+</ion-content>

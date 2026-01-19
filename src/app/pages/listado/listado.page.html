@@ -1,0 +1,27 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Avisos</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/pages/formulario">Nuevo</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card *ngFor="let aviso of avisos">
+    <img *ngIf="aviso.imagen" [src]="aviso.imagen" style="width:100%">
+
+    <ion-card-header>
+      <ion-card-title>{{ aviso.titulo }}</ion-card-title>
+      <ion-card-subtitle>{{ aviso.fecha | formatoFecha }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      {{ aviso.descripcion }}
+    </ion-card-content>
+
+    <ion-button color="danger" (click)="eliminar(aviso.id)">
+      Eliminar
+    </ion-button>
+  </ion-card>
+</ion-content>
